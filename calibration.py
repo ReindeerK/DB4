@@ -18,8 +18,8 @@ from light_sensor import init_sensor, read_sensor
 
 LED_PINS = {
     "blue": 25,
-    "red": 26,
-    "green": 27,
+    "green": 26,
+    "red": 27,
 }
 
 INTENSITIES = (64, 128, 192, 255)
@@ -31,7 +31,7 @@ leds = {}
 for color, pin in LED_PINS.items():
     if pin is not None:
         leds[color] = PWM(Pin(pin), freq=1000)
-        leds[color].duty(0)
+        leds[color].duty(0)  # off at boot
 
 
 def set_led(color, brightness):
